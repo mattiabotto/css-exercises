@@ -1,13 +1,18 @@
+:root {
+  --gap-grid: 15px;
+  --padding-grid: 16px;
+}
+
 body,
 html {
-  height: 100%;
   margin: 0;
 }
 
 .container {
   text-align: center;
   height: 100%;
-  padding: 16px;
+  padding: var(--padding-grid);
+  padding-right: calc(var(--padding-grid) * 2);
   box-sizing: border-box;
 }
 
@@ -41,8 +46,28 @@ html {
 }
 
 .article p {
-  font-size: 18px;
+  font-size: clamp(12px, calc(8px + .8vw), 18px);
   font-family: sans-serif;
   color: white;
   text-align: left;
+}
+
+.container {
+  --width-cell: calc((100vw - (var(--gap-grid)) - 3 * var(--padding-grid)) / 4);
+  display: grid;
+  grid-template-columns: var(--width-cell) calc(var(--width-cell) * 3);
+  grid-template-rows: 100px 100px 500px 100px;
+  gap: var(--gap-grid);
+}
+
+.header {
+  grid-column: 1 / -1;
+}
+
+.sidebar {
+  grid-row: 2 / -2;
+}
+
+.footer {
+  grid-column: 1 / -1;
 }
